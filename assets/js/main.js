@@ -85,10 +85,16 @@ import { initHero3D } from './scene3d.js';
   const heroCanvas = document.getElementById('hero-3d-canvas');
   const stageStatus = document.getElementById('stage-status');
 
+  const setActivePill = (nodeId) => {
+    document.querySelectorAll('.node-pill').forEach((p) => p.classList.toggle('active', p.getAttribute('data-node') === nodeId));
+  };
+
   initHero3D({
     canvas: heroCanvas,
     statusEl: stageStatus,
     onNodeSelect: (cb) => { selectNodeFn = cb; },
+    // Clicking a node inside the 3D scene keeps the legend pills in sync
+    onFocusChange: setActivePill,
   });
 
   document.querySelectorAll('.stage-tab').forEach((tab) => {
@@ -108,7 +114,7 @@ import { initHero3D } from './scene3d.js';
   document.querySelectorAll('.node-pill').forEach((pill) => {
     pill.addEventListener('click', () => {
       const nodeId = pill.getAttribute('data-node') || 'core';
-      document.querySelectorAll('.node-pill').forEach((p) => p.classList.toggle('active', p === pill));
+      setActivePill(nodeId);
       if (selectNodeFn) selectNodeFn(nodeId);
     });
   });
@@ -256,12 +262,28 @@ import { initHero3D } from './scene3d.js';
           }
         });
         if (countEl) countEl.textContent = `${visible} shown`;
+        fillLastRow();
       });
     });
   }
 
+  /* Widen the last visible project card when the final grid row would otherwise have one empty slot. */
+  const projectGrid = document.querySelector('.projects');
+  function fillLastRow() {
+    if (!projectGrid) return;
+    const cards = Array.from(projectGrid.querySelectorAll('.project'));
+    cards.forEach((c) => c.classList.remove('is-wide'));
+    const visible = cards.filter((c) => !c.classList.contains('is-hidden'));
+    const cols = getComputedStyle(projectGrid).gridTemplateColumns.split(' ').filter(Boolean).length;
+    const rem = visible.length % cols;
+    if (cols > 1 && rem > 0 && cols - rem === 1) visible[visible.length - 1].classList.add('is-wide');
+  }
+
   setupFilter('case-filters', '.case', 'case-count');
   setupFilter('project-filters', '.project', 'project-count');
+  fillLastRow();
+  let fillTimer = 0;
+  window.addEventListener('resize', () => { clearTimeout(fillTimer); fillTimer = setTimeout(fillLastRow, 150); });
 
   /* ---------- Skill Search Highlight ---------- */
   const skillInput = document.getElementById('skill-search');
@@ -398,6 +420,7 @@ import { initHero3D } from './scene3d.js';
     { label: '05 · Mexicano — Restaurant Ordering API', hint: 'Case Study', run: () => document.getElementById('cs-mexicano')?.scrollIntoView() },
     { label: 'Go to Experience & Education', hint: 'Timeline', run: () => location.hash = '#experience' },
     { label: 'Go to Technical Skills', hint: 'Stack', run: () => location.hash = '#skills' },
+    { label: 'How I Build with AI', hint: 'AI Workflow', run: () => location.hash = '#ai' },
     { label: 'Go to Services', hint: 'Capabilities', run: () => location.hash = '#services' },
     { label: 'Go to Contact', hint: 'Hire / Connect', run: () => location.hash = '#contact' },
     { label: 'Open Quick CV (Recruiter Fast-Scan)', hint: 'Drawer', run: () => openCvDrawer() },

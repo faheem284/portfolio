@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Faheem Haider — Full-Stack Software Engineer (React, TypeScript, Laravel, Shopify)</title>
-<meta name="description" content="Faheem Haider is a full-stack software engineer building multi-tenant SaaS platforms, e-commerce systems and Shopify apps with React, TypeScript, Laravel and Node.js. Open to roles in the US, Canada, the Middle East and Pakistan.">
+<meta name="description" content="Faheem Haider is a full-stack software engineer building multi-tenant SaaS platforms, e-commerce systems and Shopify apps with React, TypeScript, Laravel and Node.js, using AI coding agents with strict review and testing. Open to roles in the US, Canada, the Middle East and Pakistan.">
 <meta name="author" content="Faheem Haider">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#06070A">
@@ -133,6 +133,7 @@
       <a href="#work">Case Studies</a>
       <a href="#experience">Experience</a>
       <a href="#skills">Skills</a>
+      <a href="#ai">AI</a>
       <a href="#services">Services</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -203,7 +204,7 @@
           <a class="btn btn-primary" href="#work">Explore case studies <svg class="icon-sm arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
           <button class="btn btn-secondary" type="button" data-open-cv><svg class="icon-sm" aria-hidden="true"><use href="#i-file"/></svg>Quick CV</button>
           <a class="btn btn-secondary" href="resume.pdf" data-resume download><svg class="icon-sm" aria-hidden="true"><use href="#i-download"/></svg>Résumé PDF</a>
-          <a class="btn btn-ghost" href="https://github.com/faheem284" target="_blank" rel="noopener"><svg class="icon-sm" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
+          <a class="btn btn-ghost btn-icon-only" href="https://github.com/faheem284" target="_blank" rel="noopener" aria-label="GitHub profile" title="GitHub"><svg class="icon-sm" aria-hidden="true"><use href="#i-github"/></svg></a>
         </div>
         <div class="markets load" style="--d:6" aria-label="Regions I am open to working with">
           <span class="markets-label">Open to teams in</span>
@@ -906,7 +907,7 @@
     <div class="skills-toolbar">
       <div class="skill-search">
         <svg class="icon-sm" aria-hidden="true"><use href="#i-search"/></svg>
-        <input id="skill-search" type="search" placeholder="Filter skills (e.g. Shopify, Redis, Zod)..." aria-label="Filter technical skills">
+        <input id="skill-search" type="search" placeholder="Filter skills, e.g. Redis" aria-label="Filter technical skills">
       </div>
       <p class="skills-legend"><i aria-hidden="true"></i>Highlighted items are my primary, day-to-day tools.</p>
     </div>
@@ -940,8 +941,72 @@
   </div>
 </section>
 
+<!-- ================= AI WORKFLOW ================= -->
+<section id="ai" aria-labelledby="ai-title">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">AI-assisted engineering</p>
+      <h2 class="section-title" id="ai-title">How I build with AI</h2>
+      <p class="section-lead">I use AI coding agents every day, and I build AI features into products. The agent gives me speed. Review, tests and judgement keep the work correct, and I own every line that ships.</p>
+    </div>
+
+    <ol class="ai-flow" aria-label="My AI-assisted delivery workflow">
+      <li class="ai-step reveal" style="--i:0">
+        <div class="ai-step-top"><span class="ai-num">01</span><span class="who who-me">Me</span></div>
+        <h3>Plan</h3>
+        <p>I define the data model, edge cases and what "done" means before any code is written.</p>
+      </li>
+      <li class="ai-step reveal" style="--i:1">
+        <div class="ai-step-top"><span class="ai-num">02</span><span class="who who-agent">Agent</span></div>
+        <h3>Draft</h3>
+        <p>Claude Code drafts the change on a branch, in small steps I can review.</p>
+      </li>
+      <li class="ai-step reveal" style="--i:2">
+        <div class="ai-step-top"><span class="ai-num">03</span><span class="who who-me">Me</span></div>
+        <h3>Review</h3>
+        <p>I read every diff like a teammate's pull request. If I can't explain it, it doesn't merge.</p>
+      </li>
+      <li class="ai-step reveal" style="--i:3">
+        <div class="ai-step-top"><span class="ai-num">04</span><span class="who who-ci">Tests</span></div>
+        <h3>Verify</h3>
+        <p>Pest, Vitest and PHPStan run on the change. Ordexa's 3,000+ Pest tests are the safety net.</p>
+      </li>
+      <li class="ai-step reveal" style="--i:4">
+        <div class="ai-step-top"><span class="ai-num">05</span><span class="who who-me">Me</span></div>
+        <h3>Ship</h3>
+        <p>I test against real conditions, such as live Shopify store themes, before release.</p>
+      </li>
+    </ol>
+
+    <div class="ai-split">
+      <div class="ai-card spotlight-card reveal" style="--i:0">
+        <div class="skill-head"><div class="icon-box"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></div><h3>Ground rules</h3></div>
+        <ul class="checklist">
+          <li><span><strong>AI output is a draft.</strong> I'm accountable for everything that ships, whoever typed it.</span></li>
+          <li><span><strong>Sensitive code gets line-by-line human review:</strong> payments, authentication, permissions and tenant isolation.</span></li>
+          <li><span><strong>No secrets or customer data in prompts.</strong> API keys and personal data stay out of AI tools.</span></li>
+          <li><span><strong>Tests before speed.</strong> A change isn't done until the test suite and static analysis pass.</span></li>
+          <li><span><strong>I can defend every decision,</strong> with or without the agent in the room.</span></li>
+        </ul>
+      </div>
+      <div class="ai-card spotlight-card reveal" style="--i:1">
+        <div class="skill-head"><div class="icon-box"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg></div><h3>AI inside the products</h3></div>
+        <ul class="ai-uses">
+          <li><b>Ordexa</b><span>AI-assisted address correction for cash-on-delivery orders, to cut failed deliveries.</span></li>
+          <li><b>Outbound Engine</b><span>AI-assisted sales workflows on the Claude and OpenAI APIs, inside a Next.js and BullMQ monorepo.</span></li>
+          <li><b>Cartlift</b><span>A full Shopify app built with an AI-agent workflow (Claude Code), then debugged across live store themes.</span></li>
+        </ul>
+        <div class="ai-tools">
+          <span class="ai-tools-label">Tools</span>
+          <div class="chips"><span class="chip">Claude Code</span><span class="chip">Claude API</span><span class="chip">OpenAI API</span><span class="chip">Prompt &amp; context design</span><span class="chip">Schema-validated output (Zod)</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ================= SERVICES ================= -->
-<section id="services" aria-labelledby="services-title">
+<section id="services" class="alt-section" aria-labelledby="services-title">
   <div class="container">
     <div class="section-head reveal">
       <p class="eyebrow">What I bring</p>
@@ -1068,6 +1133,11 @@
             <li><span><strong>Cartlift &amp; Mexicano:</strong> Lead engineer on Shopify upsells app (34 languages) and lead contributor (~56% commits) on restaurant Node.js/Prisma API &amp; React admin.</span></li>
           </ul>
         </div>
+      </div>
+
+      <div class="cv-block">
+        <h4>AI-Assisted Delivery</h4>
+        <div class="cv-box" style="font-size:13.5px;color:var(--text-2);line-height:1.6">Daily Claude Code workflow (plan, agent draft, human review, tests) and AI features in production: address correction (Ordexa) and Claude/OpenAI sales workflows (Outbound Engine).</div>
       </div>
 
       <div class="cv-block">
